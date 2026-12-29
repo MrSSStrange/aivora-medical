@@ -399,7 +399,7 @@ export default function App() {
     >
       <aside className={s.role === 'director' ? 'nav navFull' : 'nav'}>
         <div className="brand">
-          <img src="/aivora.svg" alt="" width="40" />
+          <img src={import.meta.env.BASE_URL + 'aivora.svg'} alt="" width="40" />
           <div>
             AIVORA<small>MEDICAL</small>
           </div>

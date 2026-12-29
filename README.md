@@ -1,16 +1,20 @@
-[![AIVORA Medical. Один визит в клинику «Альтера». Анна выбирает время в чате с регистратурой.](aivora-medical/docs/media/cover.png)](aivora-medical/docs/AIVORA-Medical.pdf)
+[![Открыть демо AIVORA Medical. Анна выбирает время в чате с регистратурой клиники «Альтера».](aivora-medical/docs/media/cover.png)](https://mrssstrange.github.io/aivora-medical/)
 
 <p align="center">
-  <a href="aivora-medical/docs/AIVORA-Medical.pdf"><strong>Открыть презентацию</strong></a>
+  <a href="https://mrssstrange.github.io/aivora-medical/"><strong>Открыть демо</strong></a>
+  &nbsp; · &nbsp;
+  <a href="aivora-medical/docs/AIVORA-Medical.pdf">Презентация в PDF</a>
   &nbsp; · &nbsp;
   <a href="aivora-medical/screenshots/README.md"><strong>21 скриншот</strong></a>
   &nbsp; · &nbsp;
   <a href="aivora-medical/docs/presentation.md"><strong>Сценарий на 6 минут</strong></a>
   &nbsp; · &nbsp;
-  <a href="#запуск">Запуск</a>
+  <a href="#запуск">Локальный запуск</a>
 </p>
 
 **AIVORA Medical** — интерактивный прототип медицинской информационной системы для сети частных клиник. В нём можно пройти весь путь одного обращения и увидеть, как действия регистратора и врача меняют расписание, карту пациентки и отчёт директора.
+
+**Для просмотра без установки** откройте [демо в браузере](https://mrssstrange.github.io/aivora-medical/) и нажмите «Демонстрация продукта». Показ займёт около шести минут. Все данные вымышлены, ИИ работает по учебным сценариям. Изменения сохраняются только в вашем браузере.
 
 > «Здравствуйте, хочу записаться к неврологу завтра после 17 часов, желательно в центре».
 
