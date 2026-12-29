@@ -1,0 +1,408 @@
+.nav .brand {
+  height: clamp(64px, 8.5vh, 84px);
+  flex: none;
+}
+.nav nav {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  flex: none;
+  max-height: calc(100dvh - clamp(64px, 8.5vh, 84px) - 155px);
+}
+.mainNav .navlabel {
+  margin-top: 12px;
+}
+.nav .mainNav button {
+  font-size: 13px;
+  font-weight: 510;
+  height: clamp(33px, 4.24vh, 42px);
+  margin: 2px 0;
+}
+.mainNav button > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav .mainNav button.current {
+  font-weight: 620;
+}
+.nav .brandSpace {
+  min-height: 0;
+}
+.navbottom {
+  flex: none;
+  padding: 0 0 15px;
+}
+.nav .navbottom button {
+  height: 34px;
+}
+.nav .navbottom .demoLabel {
+  margin-top: 8px;
+  padding-top: 12px;
+}
+.bar {
+  gap: 9px;
+  flex: none;
+  padding-right: 20px;
+}
+.user {
+  text-align: left;
+}
+.user > div {
+  white-space: nowrap;
+}
+.user svg {
+  color: var(--muted);
+}
+.quickAdd {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+.tourStart {
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-color: transparent;
+  font-size: 12.5px;
+}
+.tourStart:hover {
+  background: var(--blue);
+  color: var(--surface);
+}
+.presenting .workspace {
+  padding-bottom: 14px;
+}
+.presenting .titleRow {
+  min-height: 61px;
+}
+.tourBar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  padding: 16px 21px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 20px #0e254908;
+}
+.stage {
+  color: var(--blue);
+  background: var(--blue-soft);
+  font-weight: 660;
+  font-size: 18px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+.stage span {
+  font-size: 12px;
+  font-weight: 510;
+}
+.stageText {
+  flex: 1;
+}
+.stageText strong {
+  font-size: 15px;
+}
+.stageText span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.stageText p {
+  font-size: 12.5px;
+  color: var(--shade);
+  margin-top: 4px;
+  max-width: 760px;
+}
+.tourBar .tourTrack {
+  position: absolute;
+  height: 3px;
+  inset: 0 0 auto;
+  background: var(--line);
+}
+.tourTrack i {
+  display: block;
+  height: 100%;
+  background: #2863ed;
+  transition: width 0.35s ease;
+}
+.tourBar dialog {
+  font-size: 13px;
+}
+.reviewRow {
+  display: flex;
+  gap: 11px;
+  padding: 13px 0;
+  align-items: start;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.reviewRow input {
+  accent-color: var(--blue);
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+}
+.reviewRow small {
+  font-size: 12px;
+  color: var(--ai);
+  line-height: 1.55;
+}
+.spotlight {
+  outline: 2px solid #2976ff !important;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 4px #2976ff1c !important;
+}
+.presenting .toast {
+  bottom: 116px;
+}
+.workList,
+.homePage,
+.homeTasks,
+.configGrid,
+.userSettings {
+  min-width: 0;
+  min-height: 0;
+}
+.workList,
+.homePage {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+.homePage {
+  gap: 16px;
+}
+.workList .tools,
+.userSettings,
+.homeTasks {
+  padding: 18px;
+}
+.workList .tools {
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.tools .searchbox {
+  margin-bottom: 0;
+}
+.workList .listScroll {
+  overflow: auto;
+}
+.workList .listRow {
+  padding: 12px 18px;
+  font-size: 13px;
+  gap: 16px;
+}
+.workList .listRow:not(button):hover {
+  color: inherit;
+}
+.workList .listRow:hover {
+  background: var(--soft);
+}
+.workList .at {
+  color: var(--blue);
+  margin-right: 8px;
+}
+.workList .listRow .push:not(b) {
+  width: 155px;
+}
+.stateChip {
+  color: var(--teal);
+  background: var(--teal-soft);
+  padding: 4px 8px;
+  border-radius: 6px;
+  max-width: 185px;
+  font-size: 12px;
+  font-weight: 520;
+}
+.kpis,
+.homeLayout,
+.configGrid {
+  display: grid;
+  gap: 15px;
+}
+.kpis {
+  grid-template-columns: repeat(4, 1fr);
+}
+.kpis button {
+  padding: 18px 22px;
+  text-align: left;
+}
+.kpis button span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.kpis button strong {
+  display: block;
+  font-size: 27px;
+  margin-top: 8px;
+  letter-spacing: -0.04em;
+}
+.homeLayout,
+.configGrid {
+  grid-template-columns: minmax(0, 1fr) clamp(230px, 24%, 420px);
+  flex: 1;
+  min-height: 0;
+}
+.homeTasks,
+.userSettings {
+  overflow: auto;
+}
+.homeTasks h2 {
+  margin-bottom: 12px;
+}
+.homeTasks .listRow {
+  padding: 13px 0;
+}
+.homeTasks .btn {
+  width: 100%;
+  margin-top: 15px;
+}
+.configGrid {
+  grid-template-columns: 36% minmax(0, 1fr);
+}
+.userSettings h2:not(:first-child) {
+  margin-top: 28px;
+}
+.communications .messageLine {
+  width: 48%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--shade);
+  padding-left: 25px;
+}
+.workList .listScroll > .listRow > button.row {
+  min-width: 210px;
+}
+.workList .listScroll > .listRow .btn {
+  min-height: 31px;
+  font-size: 12px;
+}
+@media (min-width: 1650px) {
+  .mainNav button {
+    font-size: 14px !important;
+  }
+  .nav .brandSpace {
+    max-height: 245px;
+    margin: auto 0 0;
+  }
+  .workList .listRow {
+    font-size: 14px;
+    padding: 14px 20px;
+  }
+  .bar {
+    gap: 13px;
+  }
+  .stageText p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1450px) {
+  .barSearch {
+    width: 190px;
+    margin-right: 0;
+  }
+  .bar {
+    gap: 8px;
+  }
+  .homeLayout .listRow {
+    gap: 10px;
+    padding: 10px;
+  }
+  .homeLayout .listRow .push {
+    max-width: 125px;
+  }
+}
+@media (max-width: 1330px) {
+  .bar .user > div {
+    display: none;
+  }
+  .bar .user {
+    gap: 5px;
+  }
+  .tourStart {
+    padding: 0 9px;
+  }
+  .liveCount {
+    padding-left: 12px;
+    margin-left: 4px;
+  }
+  .homeLayout .workList .listRow {
+    font-size: 12px;
+  }
+  .homeLayout .workList .listRow .btn:last-child {
+    display: none;
+  }
+  .workList .tools {
+    padding: 13px;
+  }
+  .nav .mainNav button {
+    font-size: 12.5px;
+  }
+  .nav nav {
+    max-height: calc(100dvh - 212px);
+  }
+}
+@media (max-width: 1200px) {
+  .bar .barSearch {
+    width: 32px;
+    font-size: 0;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+  .barSearch kbd {
+    display: none;
+  }
+  .bar .branch {
+    font-size: 12px;
+  }
+  .tourStart {
+    font-size: 12px;
+  }
+  .homeLayout .listRow .push {
+    display: none;
+  }
+  .tourBar {
+    gap: 7px;
+  }
+  .tourBar .stageText p {
+    font-size: 12px;
+  }
+}
+
+.barSearch {
+  white-space: nowrap;
+  min-width: 204px;
+}
+.barSearch kbd {
+  white-space: nowrap;
+}
+.toast {
+  pointer-events: none;
+}
+@media (max-width: 1200px) {
+  .bar .barSearch {
+    min-width: 32px;
+  }
+}
+.navFull .mainNav button {
+  height: clamp(29px, calc((100dvh - 275px) / 16 - 2px), 41px);
+}
+.navFull .mainNav .navlabel {
+  margin-top: 5px;
+  margin-bottom: 7px;
+}
+.navFull .brandSpace {
+  margin: 0;
+}
+.navFull .trace {
+  max-height: 120px;
+}
+@media (max-height: 740px) {
+  .navFull .trace {
+    display: none;
+  }
+}

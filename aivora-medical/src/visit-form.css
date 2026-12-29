@@ -1,0 +1,222 @@
+.vf {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.vf-wide {
+  grid-column: 1 / -1;
+}
+.vf-status {
+  grid-column: span 2;
+}
+.vf-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-weight: 500;
+}
+.vf-field :is(select, input, output) {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  outline: none;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+.vf-field :is(select, input):focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+[data-theme='dark'] .vf-field :is(select, input) {
+  color-scheme: dark;
+}
+.vf-field output {
+  display: flex;
+  align-items: center;
+  background: var(--soft);
+  border-color: transparent;
+  font-weight: 600;
+}
+.vf-select,
+.vf-search {
+  position: relative;
+  min-width: 0;
+}
+.vf-select select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 28px;
+  text-overflow: ellipsis;
+}
+.vf-select > svg,
+.vf-search > svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.vf-select > svg {
+  right: 10px;
+}
+.vf-search > svg {
+  left: 11px;
+}
+.vf-search input {
+  padding: 0 40px 0 35px;
+}
+.vf-search .icon-btn {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 30px;
+  height: 30px;
+  color: var(--blue);
+}
+.vf-list {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto;
+  z-index: 3;
+  max-height: 194px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 24px #1020421c;
+}
+.vf-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 5px;
+  padding: 9px;
+  font-weight: 400;
+}
+.vf-list [role='option'] {
+  cursor: pointer;
+}
+.vf-list [aria-selected='true'],
+.vf-list [role='option']:hover {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.vf-list .muted {
+  font-size: 12px;
+}
+.vf-alert {
+  display: grid;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+.vf-alert strong,
+.vf-options,
+.vf-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vf-alert strong {
+  font-weight: 500;
+}
+.vf-alert svg {
+  color: #d58422;
+  flex: none;
+}
+.vf-options {
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+.vf-options button {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid transparent;
+  font-weight: 500;
+  cursor: pointer;
+}
+.vf-options button:hover {
+  border-color: var(--blue);
+}
+.vf-footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 3px;
+}
+.vf-footer .muted {
+  font-size: 12px;
+}
+.vf-footer .btn {
+  flex: none;
+}
+.vf-footer .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (max-width: 460px) {
+  .vf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 8px;
+  }
+  .vf-date,
+  .vf-price {
+    grid-column: 1 / -1;
+  }
+  .vf-footer {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vf-field :is(select, input) {
+    transition: none;
+  }
+}
+.vf-history summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 540;
+  font-size: 12px;
+}
+.vf-history p {
+  color: var(--shade);
+  font-size: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.vf-history p b {
+  margin-right: 6px;
+}
+@media (max-height: 850px) {
+  .vf {
+    gap: 12px 10px;
+  }
+  .vf-field :is(input, select, output) {
+    height: 35px;
+  }
+  .vf-footer {
+    padding-top: 12px;
+  }
+}
+.vf :is(input, select):disabled {
+  background: var(--soft);
+  color: var(--shade);
+  opacity: 1;
+  cursor: default;
+}

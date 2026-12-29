@@ -1,0 +1,821 @@
+.inbox {
+  display: grid;
+  grid-template-columns: clamp(265px, 24.5%, 375px) minmax(0, 1fr) clamp(264px, 25%, 390px);
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+  --pad: clamp(16px, 1.35vw, 26px);
+}
+.queue,
+.conversation {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.queue {
+  border-right: 1px solid var(--line);
+}
+.queueTop {
+  padding: 14px 15px 13px;
+  border-bottom: 1px solid var(--line);
+}
+.queueTop h2 {
+  font-size: 16px;
+}
+.queueTop .searchbox {
+  margin: 11px 0 12px;
+  font-size: 12px;
+  background: var(--surface);
+  border-color: var(--line);
+}
+.counter {
+  font-size: 11.5px;
+  border-radius: 6px;
+  color: var(--shade);
+  padding: 2px 6px;
+  font-weight: 600;
+  background: var(--soft);
+}
+.segments {
+  display: flex;
+  gap: 3px;
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 3px;
+}
+.segments button {
+  height: 27px;
+  font-size: 12px;
+  flex: 1;
+  white-space: nowrap;
+  color: var(--muted);
+  font-weight: 510;
+  border-radius: 6px;
+}
+.segments button:last-child {
+  flex: 1.75;
+}
+.segments [aria-pressed='true'] {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow:
+    0 1px 3px #162c5419,
+    inset 0 0 0 1px #17284208;
+}
+.threads,
+.context,
+.chat {
+  overflow: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+}
+.threads .note {
+  padding: 0 16px;
+}
+.thread {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: 16px 15px;
+  text-align: left;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.thread:hover {
+  background: var(--soft);
+  color: inherit;
+}
+.thread.selected {
+  background: var(--blue-soft);
+  box-shadow: inset 3px 0 var(--blue);
+}
+.pic {
+  position: relative;
+  flex: none;
+  margin-top: 2px;
+}
+.channel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: white;
+  border-radius: 50%;
+}
+.pic .channel {
+  width: 18px;
+  height: 18px;
+  position: absolute;
+  bottom: -2px;
+  right: -3px;
+  border: 1.5px solid var(--surface);
+}
+.ch0 {
+  background: #159ddb;
+}
+.ch1 {
+  background: #10b570;
+}
+.ch2 {
+  background: #7954e8;
+}
+.ch3 {
+  background: #54759a;
+}
+.ch4 {
+  background: #2170e8;
+}
+.channel svg {
+  stroke-width: 2.1;
+}
+.ch0 svg {
+  transform: translate(-0.6px, 0.25px);
+}
+.threadBody {
+  flex: 1;
+  min-width: 0;
+}
+.threadBody > .row {
+  gap: 4px;
+}
+.threadBody b,
+.preview {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.threadBody b {
+  font-size: 13px;
+}
+.threadBody time,
+.stamp {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.preview {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: 3px 0 6px;
+}
+.byAI,
+.human {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ai);
+  font-size: 11px;
+  font-weight: 525;
+}
+.human {
+  color: var(--shade);
+}
+.channelFilter {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px;
+  margin-bottom: 10px;
+}
+.queueTop .active {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+.chatHeader {
+  flex: none;
+  padding: 15px var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+.chatHeader h3 {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.channelName {
+  margin-top: 5px;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.channelName .channel {
+  width: 14px;
+  height: 14px;
+}
+.channelName svg {
+  width: 9px;
+}
+.mode {
+  position: relative;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--teal);
+  background: var(--teal-soft);
+  font-weight: 560;
+  font-size: 12px;
+  gap: 7px;
+  white-space: nowrap;
+}
+.humanMode {
+  color: var(--shade);
+  background: var(--soft);
+}
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 clamp(16px, 1.8vw, 40px) 18px;
+  font-size: clamp(13px, 0.96vw, 16px);
+}
+.chat > * {
+  flex: none;
+}
+.today {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  margin: 20px auto;
+  color: var(--muted);
+  width: 100%;
+  max-width: 530px;
+  justify-content: center;
+}
+.today:before,
+.today:after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+.bubble {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.52;
+  max-width: min(86%, 550px);
+  padding: 12px 15px;
+  border-radius: 13px 13px 13px 3px;
+  background: var(--soft);
+  margin-top: 14px;
+  animation: open 0.24s ease;
+}
+.today + .bubble {
+  margin: 0;
+}
+.bubble.ai,
+.bubble.staff {
+  align-self: flex-end;
+  background: var(--blue-soft);
+  border-radius: 13px 13px 3px 13px;
+}
+.sender {
+  color: var(--blue);
+  font-size: 12px;
+  gap: 6px;
+  font-weight: 610;
+  margin-bottom: 5px;
+}
+.ai .sender {
+  color: var(--ai);
+}
+.stamp {
+  float: right;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  margin: 5px 0 -3px 10px;
+  font-size: 10.5px;
+}
+.stamp svg {
+  color: var(--blue);
+}
+.typing {
+  align-self: flex-end;
+  color: var(--ai);
+  padding-top: 15px;
+}
+.offers {
+  margin-top: 9px;
+  align-self: flex-end;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  width: min(86%, 550px);
+  padding: 0 15px;
+  animation: open 0.28s ease;
+}
+.offersHead {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  gap: 7px;
+  font-size: 13px;
+}
+.offersHead svg {
+  color: var(--blue);
+}
+.offersHead span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.offer {
+  padding: 12px 0;
+}
+.offer + .offer {
+  border-top: 1px solid var(--line);
+}
+.offer .row {
+  font-size: 13px;
+  gap: 7px;
+}
+.offer .muted {
+  font-size: 12px;
+}
+.times {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+}
+.times button {
+  flex: 1;
+  height: 32px;
+  max-width: 140px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--blue) 22%, var(--surface));
+  background: color-mix(in srgb, var(--blue-soft) 46%, var(--surface));
+  color: var(--blue);
+  font-weight: 595;
+  font-size: 13px;
+}
+.times button:hover,
+.times [aria-pressed='true'] {
+  background: #205de3;
+  color: white;
+}
+.choice,
+.bookingDone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.choice .btn {
+  flex: 1;
+}
+.bookingDone {
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  gap: 10px;
+  padding: 12px;
+}
+.bookingDone > svg {
+  color: var(--teal);
+}
+.composer {
+  padding: 10px var(--pad) var(--pad);
+}
+.composeBox {
+  padding: 12px 13px 9px;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 5px #17233c08;
+  border-radius: 11px;
+}
+.composeBox:focus-within {
+  border-color: var(--blue);
+}
+.author {
+  position: relative;
+  width: fit-content;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--shade);
+  gap: 5px;
+  margin-bottom: 4px;
+}
+.composer input {
+  flex: 1;
+  outline: none;
+  height: 35px;
+  font-size: 13px;
+}
+::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+.send {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 8px;
+  background: #1e5de3;
+  color: white;
+}
+.send:disabled {
+  opacity: 0.64;
+}
+.send:hover {
+  color: white;
+  background: #1047bd;
+}
+.context {
+  border-left: 1px solid var(--line);
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+}
+.context > * {
+  flex: none;
+}
+.profileLink {
+  width: 100%;
+}
+.profileLink svg {
+  color: var(--muted);
+}
+.person {
+  margin: 18px 0 16px;
+  font-size: 14px;
+}
+.fact {
+  color: var(--shade);
+  font-size: 13px;
+  margin: 9px 0;
+}
+.fact svg,
+.openCard svg {
+  color: var(--muted);
+}
+.openCard {
+  width: 100%;
+  margin-top: 15px;
+  min-height: 33px;
+  font-size: 12.5px;
+}
+.context section {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.context h3 {
+  font-size: 14px;
+  font-weight: 635;
+  gap: 7px;
+}
+.request h3 {
+  color: var(--ai);
+}
+.requestData {
+  padding: 13px;
+  border-radius: 10px;
+  margin-top: 13px;
+  background: color-mix(in srgb, var(--ai-soft) 68%, var(--surface));
+  display: grid;
+  gap: 13px;
+}
+.requestData > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.requestData svg {
+  color: var(--ai);
+}
+.requestData b {
+  font-weight: 565;
+  margin-left: auto;
+}
+.requestData span {
+  color: var(--muted);
+}
+.steps h3 {
+  margin-bottom: 13px;
+}
+.steps > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--shade);
+  font-size: 12px;
+  position: relative;
+  margin: 0 0 14px;
+}
+.steps i {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  color: var(--teal);
+  flex: none;
+}
+.steps i svg {
+  stroke-width: 2.6;
+}
+.steps > div + div:before {
+  content: '';
+  width: 1px;
+  height: 14px;
+  position: absolute;
+  left: 8px;
+  top: -14px;
+  background: var(--line);
+}
+.takeOver {
+  margin-top: auto;
+  width: 100%;
+}
+@media (min-height: 950px) {
+  .chat {
+    padding-top: 14px;
+  }
+  .bubble {
+    padding: 16px 18px;
+    margin-top: 22px;
+  }
+  .offers {
+    margin-top: 14px;
+  }
+  .offer {
+    padding: 16px 0;
+  }
+  .times button {
+    height: 36px;
+  }
+  .context section {
+    margin-top: 26px;
+    padding-top: 26px;
+  }
+  .steps > div {
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+  .requestData {
+    gap: 16px;
+    padding: 17px;
+  }
+  .thread {
+    padding: 18px;
+  }
+  .threadBody b,
+  .offer .row,
+  .requestData > div,
+  .composer input {
+    font-size: 14px;
+  }
+  .threadBody .preview {
+    font-size: 13px;
+  }
+}
+@media (max-height: 850px) {
+  .today {
+    margin: 12px auto;
+  }
+  .bubble {
+    margin-top: 10px;
+    padding: 9px 12px;
+    line-height: 1.45;
+  }
+  .offersHead {
+    padding: 9px 0;
+  }
+  .offer {
+    padding: 8px 0;
+  }
+  .times {
+    margin-top: 6px;
+  }
+  .times button {
+    height: 30px;
+  }
+  .composer {
+    padding-top: 4px;
+  }
+  .chatHeader {
+    padding: 12px var(--pad);
+  }
+  .chat {
+    padding-bottom: 10px;
+  }
+  .composeBox {
+    padding: 9px 12px;
+  }
+  .thread {
+    padding: 13px;
+  }
+  .context section {
+    margin-top: 15px;
+    padding-top: 15px;
+  }
+  .steps > div {
+    margin-bottom: 10px;
+  }
+  .person {
+    margin: 11px 0;
+  }
+  .requestData {
+    gap: 10px;
+  }
+  .steps > div + div:before {
+    height: 10px;
+    top: -10px;
+  }
+}
+@media (max-width: 1300px) {
+  .inbox {
+    grid-template-columns: 250px minmax(0, 1fr) 246px;
+    --pad: 14px;
+  }
+  .thread {
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 9px;
+  }
+  .queueTop {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+  .threadBody b {
+    font-size: 12.5px;
+  }
+  .chat {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .offers,
+  .bubble {
+    max-width: 95%;
+  }
+  .offers {
+    width: 95%;
+  }
+  .requestData {
+    padding: 11px;
+  }
+  .requestData > div {
+    font-size: 12px;
+  }
+  .requestData > div {
+    gap: 6px;
+  }
+}
+@media (max-width: 1130px) {
+  .app .nav {
+    width: 64px;
+  }
+  .app .nav button span,
+  .app .nav .brand div,
+  .app .navlabel,
+  .app .nav .demoLabel {
+    display: none;
+  }
+  .app .nav button,
+  .app .nav .brand {
+    justify-content: center;
+    padding: 0;
+  }
+}
+.rc-current {
+  width: 100%;
+}
+.rc-prompt {
+  width: min(94%, 560px);
+  margin-top: 12px;
+  padding: 14px;
+  align-self: flex-end;
+  background: var(--ai-soft);
+  border-radius: 11px;
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
+}
+.rc-prompt > b,
+.rc-summary button {
+  color: var(--ai);
+}
+.rc-prompt p {
+  white-space: pre-wrap;
+}
+.rc-prompt .listRow {
+  padding: 10px 0;
+}
+.rc-prompt.row {
+  display: flex;
+}
+.rc-summary {
+  padding: 0 0 16px;
+  font-size: 12px;
+}
+.rc-summary button {
+  font-weight: 550;
+  gap: 6px;
+}
+.rc-summary p {
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 10px;
+}
+.rc-commands {
+  padding: 9px 0 11px;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 520;
+  color: var(--shade);
+}
+.rc-commands button {
+  gap: 5px;
+}
+.offers .rc-commands {
+  border-top: 1px solid var(--line);
+}
+.rc-alternatives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+  font-size: 13px;
+}
+.rc-alternatives p {
+  width: 100%;
+}
+.rc-alternatives .btn {
+  font-size: 12px;
+  min-height: 30px;
+}
+.rc-current .bookingDone,
+.choice,
+.rc-prompt .row {
+  flex-wrap: wrap;
+}
+.inbox .times {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.inbox .times button {
+  max-width: none;
+}
+.inbox .chat .today {
+  margin: 12px auto;
+}
+.context .steps {
+  padding-bottom: 0;
+}
+.context .steps > div {
+  line-height: 1.35;
+}
+.inbox .thread .row b {
+  min-width: 0;
+}
+.inbox .requestData > div {
+  min-width: 0;
+}
+.inbox .requestData b {
+  text-align: right;
+}
+@media (max-height: 850px) {
+  .inbox .chat .today {
+    margin: 9px auto;
+  }
+  .inbox .rc-commands {
+    padding: 7px 0;
+  }
+  .context .steps > div {
+    margin-bottom: 8px;
+  }
+  .inbox .rc-summary {
+    padding-bottom: 12px;
+  }
+  .inbox .steps > div + div:before {
+    height: 8px;
+    top: -8px;
+  }
+}
+.rc-start {
+  align-self: flex-end;
+  background: var(--ai-soft);
+  color: var(--ai);
+  margin-top: 14px;
+}
+.rc-history {
+  font-size: 12px;
+  margin: 4px 0 15px;
+}
+.rc-history summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+.rc-history p {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--shade);
+}

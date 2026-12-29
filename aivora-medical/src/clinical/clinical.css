@@ -1,0 +1,354 @@
+.cl-panel {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+.cl-top,
+.cl-plan-totals {
+  padding: 16px 20px;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.cl-plan-totals {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 4vw, 76px);
+  background: var(--soft);
+}
+.cl-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--line);
+  min-width: 80px;
+  max-width: 360px;
+  overflow: hidden;
+}
+.cl-track span {
+  height: 100%;
+  display: block;
+  background: var(--teal);
+}
+.cl-scroll {
+  overflow: auto;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+}
+.cl-table {
+  font-size: 13px;
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+}
+.cl-table td,
+.cl-table th {
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.cl-table th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.cl-table tbody tr:hover {
+  background: var(--soft);
+}
+.cl-table tr:last-child td {
+  border-bottom: 0;
+}
+.cl-table td:first-child,
+.cl-table th:first-child {
+  padding-left: 20px;
+}
+.cl-table td:last-child,
+.cl-table th:last-child {
+  padding-right: 20px;
+}
+.cl-link {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+}
+.cl-link:hover {
+  text-decoration: underline;
+}
+.cl-input,
+.cl-filter,
+.cl-template,
+.cl-select {
+  font-size: 13px;
+  line-height: 1.45;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 8px;
+  min-height: 35px;
+  padding: 7px 10px;
+  max-width: 100%;
+  min-width: 0;
+}
+.cl-select,
+.cl-template {
+  max-width: 180px;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border: none;
+  min-height: 30px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.cl-select:disabled {
+  opacity: 1;
+}
+.cl-overdue {
+  color: #ab4a20;
+  background: #fff2dc;
+}
+.cl-template {
+  max-width: 40%;
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+.cl-input {
+  width: 100%;
+  display: block;
+}
+.cl-input:read-only:not(select) {
+  background: var(--soft);
+}
+textarea.cl-input {
+  min-height: 60px;
+  resize: vertical;
+}
+.cl-input::placeholder {
+  color: var(--muted);
+}
+.cl-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 38px 20px;
+  color: var(--muted);
+}
+.cl-empty h3 {
+  color: var(--text);
+}
+.cl-modal {
+  width: 650px;
+}
+.cl-modal .dialogBody {
+  max-height: 86dvh;
+  overflow: auto;
+}
+.cl-options {
+  overflow: auto;
+  max-height: 55vh;
+}
+.cl-options .push {
+  white-space: nowrap;
+}
+.cl-note > div {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.cl-note p {
+  white-space: pre-wrap;
+}
+.cl-diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.cl-diff b:only-of-type {
+  grid-column: span 2;
+}
+.cl-diff s {
+  color: var(--muted);
+}
+.cl-diff span {
+  color: var(--teal);
+}
+.cl-info,
+.cl-warn {
+  padding: 12px 15px;
+  background: var(--blue-soft);
+  color: var(--shade);
+  margin-top: 12px;
+  border-radius: 9px;
+}
+.cl-warn {
+  background: #fff1d7;
+  color: #854f17;
+}
+.cl-purple {
+  color: var(--ai);
+  background: var(--ai-soft);
+}
+.cl-plans .cl-info {
+  margin: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cl-check,
+.cl-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cl-check label,
+.cl-review {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+.cl-review {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: flex-start;
+}
+.cl-review input,
+.cl-check input {
+  flex: none;
+  accent-color: var(--ai);
+}
+.cl-group .row {
+  width: 100%;
+}
+.dr-grid .dr-editor footer {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.dr-grid .dr-editor footer .btn {
+  font-size: 12px;
+  padding: 0 10px;
+  gap: 5px;
+}
+.dr-grid .dr-editor footer .btn.primary {
+  margin-left: 4px;
+}
+.dr-grid .dr-editor footer .btn:only-of-type {
+  margin-left: auto;
+}
+.dr-grid .dr-editor footer .icon-btn {
+  width: 27px;
+}
+.dr-grid .dr-editor header .row {
+  gap: 6px;
+}
+.dr-grid .dr-editor header h2 {
+  font-size: clamp(14px, 1.15vw, 18px);
+}
+.dr-alert {
+  padding: 12px var(--dr-pad);
+  background: var(--soft);
+  font-size: 12px;
+}
+.dr-alert summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ai);
+}
+.dr-alert p {
+  margin-top: 5px;
+}
+.dr-grid .dr-alert button {
+  color: var(--blue);
+  font-size: 11.5px;
+  text-align: left;
+  margin-top: 6px;
+}
+.dr-assistant > .dr-transcript {
+  flex: 1;
+  min-height: 135px;
+}
+
+.cl-output {
+  display: none;
+}
+.cl-date {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  white-space: nowrap;
+  font-weight: 510;
+}
+.cl-date svg {
+  color: var(--muted);
+}
+.cl-date:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+.cl-due {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.cl-due::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.dr-grid .dr-previous {
+  color: var(--blue);
+  font-size: 12px;
+  margin-top: 8px;
+}
+.dr-grid .dr-alert button:hover,
+.dr-grid .dr-previous:hover {
+  text-decoration: underline;
+}
+.cl-modal .cl-note small {
+  color: var(--muted);
+}
+@media print {
+  body:has(.cl-output) > :not(.cl-output),
+  body:has(.cl-output) dialog {
+    display: none !important;
+  }
+  .cl-output {
+    display: block;
+    color: #111;
+    line-height: 1.55;
+    font-size: 12pt;
+  }
+  .cl-output h2 {
+    margin-bottom: 12pt;
+  }
+  .cl-output button {
+    display: none;
+  }
+  .cl-output .cl-note > div {
+    break-inside: avoid;
+  }
+}

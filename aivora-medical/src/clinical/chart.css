@@ -1,0 +1,218 @@
+.ch-grid {
+  display: grid;
+  grid-template-columns: clamp(245px, 24%, 315px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+.ch-body {
+  gap: 16px;
+}
+.ch-person {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--blue-soft) 46%, var(--surface));
+}
+.ch-nav {
+  padding: 9px;
+}
+.ch-nav button {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 10px;
+  width: 100%;
+  border-radius: 8px;
+  color: var(--shade);
+  font-size: 13px;
+  font-weight: 510;
+  text-align: left;
+}
+.ch-nav svg {
+  color: var(--muted);
+}
+.ch-nav button:hover,
+.ch-entry:hover {
+  background: var(--soft);
+}
+.ch-nav button.current {
+  background: var(--blue-soft);
+  font-weight: 620;
+  color: var(--blue);
+}
+.ch-nav button.current svg {
+  color: inherit;
+}
+.ch-nav small {
+  margin-top: 0;
+}
+.ch-summary {
+  border-color: color-mix(in srgb, var(--line) 75%, var(--ai));
+  padding: 15px 20px;
+}
+.ch-summary header {
+  margin-bottom: 13px;
+}
+.ch-summary h3,
+.ch-summary header > span,
+.ch-facts button {
+  color: var(--ai);
+}
+.ch-summary header > span {
+  font-size: 11px;
+  font-weight: 580;
+  background: var(--ai-soft);
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+.ch-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.ch-facts > div + div {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+.ch-facts small {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 5px;
+}
+.ch-facts p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  max-height: 4.7em;
+  overflow: auto;
+}
+.ch-facts button {
+  font-weight: 550;
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  font-size: 12px;
+  margin-top: 8px;
+  margin-right: 8px;
+  text-align: left;
+}
+.ch-facts button:hover {
+  text-decoration: underline;
+}
+.ch-entry {
+  display: flex;
+  position: relative;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 14px 20px;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  min-height: 70px;
+}
+.ch-detail {
+  min-width: 0;
+  flex: 1;
+}
+.ch-detail small {
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ch-time {
+  min-width: 84px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.ch-icon {
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-radius: 50%;
+  height: 34px;
+  width: 34px;
+  flex: none;
+}
+.ch-icon:has(.lucide-flask-conical, .lucide-credit-card) {
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+.ch-entry:not(:last-child) .ch-icon:after,
+.ch-entry:not(:first-child) .ch-icon:before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: 20px;
+  border-left: 1px solid var(--line);
+}
+.ch-entry:not(:first-child) .ch-icon:before {
+  top: auto;
+  bottom: 100%;
+}
+.ch-tag {
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 530;
+  background: var(--soft);
+  border-radius: 6px;
+}
+.ch-list > .cl-info {
+  margin: 12px;
+}
+.ch-pair {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.ch-pair span {
+  color: var(--muted);
+}
+.ch-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ch-form label {
+  font-weight: 550;
+}
+.ch-form input,
+.ch-form textarea {
+  margin-top: 6px;
+  font-weight: 440;
+}
+.ch-wide {
+  grid-column: span 2;
+}
+.ch-form .end {
+  margin-top: 0;
+}
+@media (max-height: 750px) {
+  .ch-summary {
+    padding: 12px 16px;
+  }
+  .ch-summary header {
+    margin-bottom: 6px;
+  }
+  .ch-person {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .ch-nav button {
+    padding: 7px;
+  }
+  .ch-entry {
+    min-height: 65px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}

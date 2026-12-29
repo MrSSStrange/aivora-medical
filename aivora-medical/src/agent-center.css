@@ -1,0 +1,152 @@
+.agentsPage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(260px, 26%, 365px) 1fr;
+  overflow: hidden;
+}
+.agentNav {
+  overflow: auto;
+  padding: 14px;
+  border-right: 1px solid var(--line);
+}
+.agentNav h3 {
+  margin: 8px 10px 17px;
+}
+.agentNav button {
+  padding: 14px 12px;
+  border-radius: 9px;
+  text-align: left;
+  width: 100%;
+  font-weight: 550;
+  margin-bottom: 4px;
+}
+.agentNav button svg {
+  color: var(--muted);
+}
+.agentNav button:hover {
+  background: var(--soft);
+}
+.agentNav button.chosen {
+  color: var(--ai);
+  background: var(--ai-soft);
+}
+.agentNav button.chosen svg {
+  color: var(--ai);
+}
+.agentNav > small {
+  margin: 20px 10px;
+}
+.agentDetails {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.agentHeading,
+.agentTabs {
+  padding: 17px 20px;
+}
+.agentHeading h2 {
+  font-size: 19px;
+}
+.toggle {
+  background: var(--line);
+  border-radius: 20px;
+  padding: 3px;
+  width: 36px;
+}
+.toggle i {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 5px #0e234139;
+  transition: transform 0.18s ease;
+}
+.toggle[aria-checked='true'] {
+  background: var(--blue);
+}
+.toggle[aria-checked='true'] i {
+  transform: translateX(15px);
+}
+.agentStats {
+  background: var(--soft);
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  grid-template-columns: repeat(6, 1fr);
+}
+.agentStats b {
+  font-size: 18px;
+  font-weight: 625;
+  letter-spacing: -0.03em;
+}
+.agentStats small {
+  margin: 0 0 6px;
+}
+.agentTabs {
+  border-bottom: 1px solid var(--line);
+}
+.agentDetails .listScroll {
+  overflow: auto;
+  min-height: 0;
+}
+.agentDetails .cl-table td {
+  max-width: 310px;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.agentDetails .cl-table td:last-child {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.agentForm {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+}
+.agentForm label {
+  font-weight: 550;
+}
+.agentForm .row label {
+  flex: 1;
+}
+.agentForm .cl-input {
+  margin-top: 7px;
+  font-weight: 460;
+}
+.agentForm .checks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.checks label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-weight: 470;
+}
+.checks input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue);
+}
+.agentForm .btn {
+  width: fit-content;
+}
+@media (max-width: 1360px) {
+  .agentStats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .agentStats b {
+    font-size: 16px;
+  }
+  .agentNav button {
+    padding: 9px;
+  }
+  .agentHeading h2 {
+    font-size: 17px;
+  }
+}

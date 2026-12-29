@@ -1,0 +1,186 @@
+.flowPage {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.flowTop {
+  padding: 14px 18px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+.flowTop select {
+  max-width: 29%;
+}
+.btn.aiLink {
+  color: var(--ai);
+  background: var(--ai-soft);
+  border: 0;
+}
+.flowPrompt {
+  background: var(--ai-soft);
+  padding: 14px;
+}
+.flowGrid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr;
+  min-height: 0;
+  flex: 1;
+}
+.flowGrid > div {
+  padding: 18px;
+  overflow: auto;
+  min-width: 0;
+}
+.flowGrid > div + div {
+  border-left: 1px solid var(--line);
+}
+.flowCanvas {
+  background-color: var(--soft);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 15px 15px;
+}
+.nodeBox {
+  max-width: 390px;
+  margin: 0 auto;
+}
+.connector {
+  height: 25px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.flowNode {
+  background: var(--surface);
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  display: flex;
+  gap: 12px;
+  padding: 13px 15px;
+  align-items: center;
+  text-align: left;
+  box-shadow: 0 2px 6px #05133108;
+  cursor: grab;
+}
+.flowNode b {
+  overflow-wrap: anywhere;
+}
+.flowNode small {
+  margin: 0 0 3px;
+}
+.flowNode > .push {
+  color: var(--muted);
+}
+.flowNode:disabled {
+  opacity: 1;
+}
+.nodeIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.n7,
+.n1 {
+  background: var(--ai-soft);
+  color: var(--ai);
+}
+.n0,
+.n4,
+.n9 {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+.n2,
+.n5,
+.n8 {
+  background: var(--soft);
+  color: var(--shade);
+}
+.picked .flowNode {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+.passed .flowNode {
+  border-color: var(--teal);
+}
+.flowSide fieldset {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: none;
+}
+.flowSide label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 13px 0;
+}
+.flowSide label > * {
+  margin-top: 5px;
+  color: var(--text);
+}
+.flowSide .icon-btn {
+  width: 24px;
+}
+.flowSide small {
+  margin-top: 16px;
+  line-height: 1.55;
+}
+.runHeader {
+  margin: 15px 0 8px;
+  padding: 11px;
+  border-radius: 8px;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.runStep {
+  align-items: flex-start;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 0;
+  overflow-wrap: anywhere;
+}
+.runStep span {
+  background: var(--teal-soft);
+  color: var(--teal);
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  font-weight: 550;
+  flex: none;
+}
+.runStep.skip {
+  color: var(--muted);
+}
+.runStep.skip span {
+  background: var(--soft);
+  color: var(--muted);
+}
+.runDone {
+  color: var(--teal);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+}
+@media (max-width: 1300px) {
+  .flowGrid {
+    grid-template-columns: 1.15fr 1fr 1fr;
+  }
+  .flowGrid > div {
+    padding: 14px;
+  }
+  .flowTop {
+    gap: 7px;
+  }
+}

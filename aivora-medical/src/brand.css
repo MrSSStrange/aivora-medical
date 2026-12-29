@@ -1,0 +1,487 @@
+.app[data-theme='light'] {
+  --bg: #f3f6fa;
+  --line: #dee5ef;
+  --text: #101f3a;
+  --blue: #1257d6;
+  --teal: #007b70;
+  --ai: #6340cd;
+  --muted: #61718b;
+  --shade: #344765;
+  --shadow: 0 2px 6px #102e5805, 0 1px 2px #102e5803;
+}
+.app[data-theme='dark'] {
+  --bg: #0b1528;
+  --surface: #141f34;
+  --line: #2c3a53;
+}
+.portrait {
+  background-image: url('/portraits.png');
+  background-size: 400% 400%;
+  color: transparent;
+  box-shadow: inset 0 0 0 1px #0e22350a;
+}
+.nav {
+  isolation: isolate;
+  position: relative;
+  background: #0b2149;
+  color: white;
+  border: 0;
+  --muted: #92aacc;
+  --line: #ffffff1a;
+  overflow: hidden;
+}
+.brand {
+  height: 82px;
+  gap: 12px;
+  padding-left: 13px;
+  font-size: 23px;
+  letter-spacing: 0.03em;
+}
+.brand small {
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: #aac6e8;
+  margin-top: 5px;
+}
+.navlabel {
+  margin-top: 19px;
+  color: #90a9cc;
+  font-size: 10.5px;
+  letter-spacing: 0.095em;
+}
+.nav button {
+  gap: 11px;
+  color: #d0def5;
+  font-size: 13.5px;
+  height: 42px;
+}
+.nav button svg {
+  color: #93b4e2;
+}
+.nav button:hover {
+  background: #ffffff0e;
+  color: #fff;
+}
+.nav button.current {
+  background: #1d5fea;
+  color: white;
+  box-shadow:
+    0 3px 8px #00000012,
+    inset 0 1px 0 #ffffff17;
+}
+.nav button.current svg,
+.nav button:hover svg {
+  color: white;
+}
+.quickPatients {
+  border-top: 1px solid var(--line);
+  margin-top: 21px;
+  padding: 2px 0 0;
+}
+.quickPatients button {
+  font-size: 12.5px;
+  gap: 10px;
+  height: 37px;
+  font-weight: 470;
+}
+.quickPatients .portrait {
+  box-shadow: 0 0 0 1px #ffffff30;
+}
+.brandSpace {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  pointer-events: none;
+}
+.trace {
+  width: calc(100% + 24px);
+  position: absolute;
+  height: 90%;
+  max-height: 210px;
+  bottom: 0;
+  left: -12px;
+}
+.navbottom {
+  padding-bottom: 18px;
+}
+.navbottom button {
+  height: 36px;
+  font-size: 13px;
+}
+.navbottom .demoLabel {
+  margin: 12px 7px 0;
+  gap: 9px;
+  color: #aec2df;
+  font-size: 12px;
+}
+.navbottom .demoLabel .dot {
+  background: #45dfc9;
+  box-shadow: 0 0 0 4px #45dfc915;
+}
+.collapsed .quickPatients,
+.collapsed .trace {
+  display: none;
+}
+.collapsed .brand {
+  padding: 0;
+}
+.branch {
+  font-size: 13.5px;
+  font-weight: 570;
+}
+.branch svg:first-child {
+  color: var(--blue);
+}
+.user {
+  font-size: 13px;
+}
+.titleRow h1 {
+  font-weight: 680;
+  letter-spacing: -0.043em;
+  font-size: clamp(25px, 2.1vw, 34px);
+}
+.liveCount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 10px;
+  padding-left: 19px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 490;
+}
+.liveCount .dot {
+  background: #10b590;
+  box-shadow: 0 0 0 3px #10b59016;
+}
+.btn.primary {
+  background: #165aea;
+  border-color: #1654dc;
+  box-shadow:
+    0 2px 5px #134bce21,
+    inset 0 1px 0 #ffffff24;
+}
+.btn {
+  font-weight: 555;
+}
+.panel {
+  border-radius: 14px;
+}
+.queueTop h2,
+.chatHeader h3 {
+  font-size: 17px;
+  font-weight: 655;
+}
+.counter {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+.threadBody b {
+  font-size: 13.8px;
+  font-weight: 625;
+}
+.thread.selected .threadBody b {
+  color: var(--blue);
+}
+.preview {
+  font-size: 13px;
+}
+.thread .byAI {
+  font-weight: 570;
+}
+.chatHeader {
+  background: var(--surface);
+}
+.bubble.ai {
+  background: var(--blue-soft);
+}
+.bubble.patient {
+  background: var(--soft);
+}
+.offers {
+  box-shadow: 0 2px 9px #0c264809;
+  border-color: color-mix(in srgb, var(--blue) 12%, var(--line));
+}
+.offersHead {
+  color: var(--blue);
+  font-size: 13.5px;
+  padding: 13px 15px;
+  margin: 0 -15px;
+  background: color-mix(in srgb, var(--blue-soft) 46%, var(--surface));
+  border-radius: 12px 12px 0 0;
+}
+.offer .row {
+  font-size: 13.5px;
+}
+.times button {
+  background: var(--blue-soft);
+  font-weight: 640;
+}
+.context h3 {
+  font-size: 15px;
+}
+.person {
+  font-size: 16px;
+  gap: 12px;
+}
+.person small {
+  font-size: 12px;
+}
+.openCard {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: none;
+  box-shadow: none;
+}
+.openCard svg {
+  color: inherit;
+}
+.requestData {
+  border: 1px solid color-mix(in srgb, var(--ai) 13%, var(--surface));
+}
+.requestData > div {
+  font-size: 13px;
+}
+.requestData b {
+  font-weight: 610;
+}
+.steps > div {
+  font-size: 12.5px;
+}
+.context .steps {
+  padding-bottom: 8px;
+}
+.sc-header {
+  height: var(--sc-header);
+}
+.sc-doctor strong {
+  font-size: 13.5px;
+}
+.sc-visit.sc-selected {
+  background: #185bea;
+  box-shadow: 0 3px 9px #1754cd35;
+  border-left-color: #1455dd;
+  color: #fff;
+}
+.sc-visit.sc-selected .sc-details,
+.sc-visit.sc-selected .sc-status {
+  color: #eaf1ff;
+}
+.sc-visit.sc-selected .sc-status::before {
+  background: #68f2c8;
+}
+.sc-visit strong {
+  font-size: 13.5px;
+  font-weight: 640;
+}
+.sc-visit {
+  border-radius: 7px;
+}
+.sc-teal {
+  --ink: #058778;
+}
+.sc-amber {
+  --ink: #b4700a;
+}
+[data-theme='dark'] .sc-teal {
+  --ink: var(--teal);
+}
+[data-theme='dark'] .sc-amber {
+  --ink: var(--sc-amber);
+}
+.dr-grid .dr-profile strong {
+  font-size: 15px;
+  font-weight: 650;
+}
+.dr-person .dr-profile {
+  background: color-mix(in srgb, var(--blue-soft) 54%, var(--surface));
+  margin-bottom: 16px;
+  border-radius: 13px 13px 0 0;
+}
+.dr-visit > .row {
+  margin-bottom: 12px;
+}
+.dr-grid .dr-person h3 {
+  font-size: 15px;
+}
+.dr-grid .dr-details div,
+.dr-history summary span,
+.dr-grid .dr-visit p {
+  font-size: 12.5px;
+}
+.dr-grid h2 {
+  font-size: 18px;
+  letter-spacing: -0.028em;
+  font-weight: 650;
+}
+.dr-editor header {
+  padding-bottom: 15px;
+}
+.draftBadge {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 550;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.dr-grid .dr-label label {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.dr-number {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  color: var(--muted);
+  margin-right: 9px;
+  font-size: 11.5px;
+}
+.dr-grid .dr-suggestion {
+  border-left: 3px solid color-mix(in srgb, var(--ai) 58%, var(--surface));
+  padding: 12px 14px;
+}
+.dr-suggestion div button:first-child {
+  padding: 5px 9px;
+  color: white;
+  background: #6645d5;
+  border-radius: 6px;
+  min-height: 27px;
+}
+.dr-suggestion div button:first-child:hover {
+  background: #5733c2;
+  text-decoration: none;
+}
+.dr-transcript p,
+.dr-suggestion p,
+.dr-fields textarea {
+  font-size: 13.5px;
+}
+.dr-grid .dr-assistant header {
+  background: var(--ai-soft);
+}
+.dr-grid .dr-assistant header span {
+  background: var(--surface);
+}
+.dr-recorder {
+  border-bottom: 1px solid color-mix(in srgb, var(--ai) 14%, var(--surface));
+  padding-top: 0;
+}
+.dr-recorder .dr-next {
+  font-size: 13.5px;
+  border-top: 1px solid color-mix(in srgb, var(--ai) 16%, var(--surface));
+  padding-top: 13px;
+}
+.dr-transcript-title {
+  font-size: 15px;
+}
+@media (min-width: 1600px) {
+  .threadBody b,
+  .offer .row,
+  .sc-visit strong {
+    font-size: 14.5px;
+  }
+  .nav button {
+    font-size: 14px;
+  }
+  .requestData > div,
+  .steps > div,
+  .dr-grid {
+    font-size: 14px;
+  }
+  .thread .byAI,
+  .thread .human {
+    font-size: 12px;
+  }
+  .chat {
+    padding-top: 0;
+  }
+  .thread {
+    gap: 14px;
+  }
+}
+@media (max-height: 850px) {
+  .brand {
+    height: 70px;
+  }
+  .navlabel {
+    margin-top: 14px;
+  }
+  .quickPatients {
+    margin-top: 14px;
+  }
+  .offersHead {
+    padding: 8px 15px;
+  }
+  .nav button {
+    height: 38px;
+  }
+  .context .steps {
+    padding-bottom: 3px;
+  }
+}
+@media (max-height: 700px) {
+  .quickPatients {
+    display: none;
+  }
+}
+@media (max-width: 1300px) {
+  .person {
+    font-size: 14px;
+  }
+  .requestData > div {
+    font-size: 12px;
+  }
+  .steps > div {
+    font-size: 12px;
+  }
+  .threadBody b {
+    font-size: 12.5px;
+  }
+  .liveCount {
+    font-size: 12px;
+  }
+  .nav button {
+    font-size: 13px;
+  }
+  .dr-grid .dr-profile strong {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1130px) {
+  .quickPatients,
+  .trace,
+  .liveCount {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace > .panel,
+  .dr-grid {
+    animation: open 0.22s ease-out;
+  }
+  .sc-visit.sc-selected {
+    animation: focus-visit 0.8s ease-out;
+  }
+  .trace {
+    transition: transform 1.2s ease-out;
+  }
+  .nav:hover .trace {
+    transform: translateY(-8px) scaleY(1.09);
+  }
+  .dr-transcript,
+  .dr-fields {
+    scroll-behavior: smooth;
+  }
+}
+@keyframes focus-visit {
+  0% {
+    box-shadow: 0 0 0 8px #3475ff55;
+  }
+  100% {
+    box-shadow: 0 0 0 0 #3475ff00;
+  }
+}
